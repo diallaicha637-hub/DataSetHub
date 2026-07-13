@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter Dataset{% endblock %}
+
+{% block content %}
+
+<h2>Ajouter un Dataset</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.name.label }}<br>
+        {{ form.name() }}
+    </p>
+
+    <p>
+        {{ form.description.label }}<br>
+        {{ form.description() }}
+    </p>
+
+    <p>
+        {{ form.file.label }}<br>
+        {{ form.file() }}
+    </p>
+
+    <p>
+        {{ form.submit() }}
+    </p>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Mes Datasets</h2>
+
+<a href="{{ url_for('main.add_dataset') }}">
+Ajouter un Dataset
+</a>
+
+<hr>
+
+{% if datasets %}
+
+<table border="1">
+
+<tr>
+
+<th>Nom</th>
+
+<th>Description</th>
+
+<th>Fichier</th>
+
+</tr>
+
+{% for dataset in datasets %}
+
+<tr>
+
+<td>{{ dataset.name }}</td>
+
+<td>{{ dataset.description }}</td>
+
+<td>{{ dataset.filename }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p>Aucun dataset disponible.</p>
+
+{% endif %}
+
+{% endblock %}
